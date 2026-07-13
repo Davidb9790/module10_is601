@@ -29,13 +29,13 @@ class User(Base):
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     first_name = Column(String(50), nullable=False)
     last_name = Column(String(50), nullable=False)
-    email = Column(String(120), unique=True, nullable=False)
-    username = Column(String(50), unique=True, nullable=False)
-    password = Column(String(255), nullable=False)
+    email = Column(String(120), unique=True, nullable=False)                            # Email
+    username = Column(String(50), unique=True, nullable=False)                          # UserName 
+    password = Column(String(255), nullable=False)                                      # Password
     is_active = Column(Boolean, default=True, nullable=False)
     is_verified = Column(Boolean, default=False, nullable=False)
     last_login = Column(DateTime, nullable=True)
-    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)              # Created At
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
 
     def __repr__(self):
@@ -43,8 +43,8 @@ class User(Base):
 
     @staticmethod
     def hash_password(password: str) -> str:
-        """Hash a password using bcrypt."""
-        return pwd_context.hash(password)
+        """Hash a password using bcrypt.""" 
+        return pwd_context.hash(password)                                               # Hash Password
 
     def verify_password(self, plain_password: str) -> bool:
         """Verify a plain password against the hashed password."""

@@ -35,7 +35,7 @@ class PasswordMixin(BaseModel):
         return values
 
 
-class UserCreate(UserBase, PasswordMixin):
+class UserCreate(UserBase, PasswordMixin): # Inherits from UserBase and PasswordMixin, Valdation for user creation
     """Schema for user creation"""
     pass
 

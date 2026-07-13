@@ -54,7 +54,8 @@ jobs:
           source venv/bin/activate
           
           # 1) Unit tests
-          pytest tests/unit/ --cov=src --junitxml=test-results/junit.xml
+          pytest tests/unit/ --cov=app --junitxml=test-results/junit.xml
+          # pytest tests/unit/ --cov=src --junitxml=test-results/junit.xml
           
           # 2) Integration tests
           pytest tests/integration/
@@ -99,8 +100,8 @@ jobs:
         with:
           push: true
           tags: |
-            kaw393939/601_module9:latest
-            kaw393939/601_module9:${{ github.sha }}
+            davidb9790/module10_is601:latest
+            davidb9790/module10_is601:${{ github.sha }}
           platforms: linux/amd64,linux/arm64
-          cache-from: type=registry,ref=kaw393939/601_module9:cache
+          cache-from: type=registry,ref=davidb9790/module10_is601:cache
           cache-to: type=inline,mode=max
